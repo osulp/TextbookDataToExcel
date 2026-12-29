@@ -148,11 +148,21 @@ def create_email_excel(input_sheet=None, file_name=""):
         # proper data & in reading list)
         formats_list = (
             row[header_dict["ReadingList"]]
-            if not pd.isna(row[header_dict["ReadingList"]])
-            else ""
+#            if not pd.isna(row[header_dict["ReadingList"]])
+#            else ""
         )
-        if formats_list is False or formats_list == "False":
+
+#        print(f"row['ReadingList']: {row[header_dict['ReadingList']]} / formats_list: {formats_list}")
+#        print(f"formats_list is False: {formats_list is False} / formats_list == 'False': {formats_list == 'False'}")
+
+        if not formats_list == 1.0:
             continue
+
+#        print(f"formats_list == 1.0: {formats_list == 1.0}")
+#        print(f"formats_list == (1.0): {formats_list == (1.0)}")
+
+#        if formats_list is False or formats_list == "False":
+#            continue
 
         # if we havent tracked this row yet, add it to email index we are
         # making
@@ -220,6 +230,8 @@ def create_email_excel(input_sheet=None, file_name=""):
                                                           section,
                                                           "Email")}']
 
+                print(f"course name: {course_name} / section_name: {section_name} / section_inst: {section_inst}")
+
                 if "STAFF" in section_inst:
                     continue
 
@@ -257,6 +269,10 @@ def create_email_excel(input_sheet=None, file_name=""):
         for k, course_code in enumerate(instructor.data):
             if k != 0:
                 email_str += "<br>"
+
+
+            print(f"course code: {course_code} / instructor: {instructor.name}")
+
 
             course = get_split_course(course_code)
             email_str += "<b>"
